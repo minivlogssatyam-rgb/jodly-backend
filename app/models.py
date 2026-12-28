@@ -5,167 +5,167 @@ from .database import Base
 
 class User(Base):
     __tablename__ = "users"
-        id = Column(Integer, primary_key=True)
-            full_name = Column(String(120), nullable=False)
-                username = Column(String(40), unique=True, nullable=False, index=True)
-                    email = Column(String(120), unique=True, index=True)
-                        phone = Column(String(20))
-                            password_hash = Column(String(255), nullable=False)
-                                bio = Column(Text, default="")
-                                    location = Column(String(120))
-                                        language = Column(String(10), default="en")
-                                            xp = Column(Integer, default=0)
-                                                level = Column(Integer, default=1)
-                                                    is_admin = Column(Boolean, default=False)
-                                                        is_active = Column(Boolean, default=True)
-                                                            created_at = Column(DateTime(timezone=True), server_default=func.now())
+    id = Column(Integer, primary_key=True)
+    full_name = Column(String(120), nullable=False)
+    username = Column(String(40), unique=True, nullable=False, index=True)
+    email = Column(String(120), unique=True, index=True)
+    phone = Column(String(20))
+    password_hash = Column(String(255), nullable=False)
+    bio = Column(Text, default="")
+    location = Column(String(120))
+    language = Column(String(10), default="en")
+    xp = Column(Integer, default=0)
+    level = Column(Integer, default=1)
+    is_admin = Column(Boolean, default=False)
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                            class Post(Base):
-                                                                __tablename__ = "posts"
-                                                                    id = Column(Integer, primary_key=True)
-                                                                        user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-                                                                            content = Column(Text, nullable=False)
-                                                                                image_url = Column(Text)
-                                                                                    like_count = Column(Integer, default=0)
-                                                                                        comment_count = Column(Integer, default=0)
-                                                                                            created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Post(Base):
+    __tablename__ = "posts"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    content = Column(Text, nullable=False)
+    image_url = Column(Text)
+    like_count = Column(Integer, default=0)
+    comment_count = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                            class Comment(Base):
-                                                                                                __tablename__ = "comments"
-                                                                                                    id = Column(Integer, primary_key=True)
-                                                                                                        post_id = Column(Integer, ForeignKey("posts.id"), nullable=False, index=True)
-                                                                                                            user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                content = Column(Text, nullable=False)
-                                                                                                                    created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Comment(Base):
+    __tablename__ = "comments"
+    id = Column(Integer, primary_key=True)
+    post_id = Column(Integer, ForeignKey("posts.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    content = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                    class Like(Base):
-                                                                                                                        __tablename__ = "likes"
-                                                                                                                            id = Column(Integer, primary_key=True)
-                                                                                                                                post_id = Column(Integer, ForeignKey("posts.id"), nullable=False)
-                                                                                                                                    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                        created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Like(Base):
+    __tablename__ = "likes"
+    id = Column(Integer, primary_key=True)
+    post_id = Column(Integer, ForeignKey("posts.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                        class Skill(Base):
-                                                                                                                                            __tablename__ = "skills"
-                                                                                                                                                id = Column(Integer, primary_key=True)
-                                                                                                                                                    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                        name = Column(String(80), nullable=False)
-                                                                                                                                                            category = Column(String(60))
-                                                                                                                                                                level = Column(Integer, default=1)
-                                                                                                                                                                    created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Skill(Base):
+    __tablename__ = "skills"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    name = Column(String(80), nullable=False)
+    category = Column(String(60))
+    level = Column(Integer, default=1)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                    class Challenge(Base):
-                                                                                                                                                                        __tablename__ = "challenges"
-                                                                                                                                                                            id = Column(Integer, primary_key=True)
-                                                                                                                                                                                title = Column(String(160), nullable=False)
-                                                                                                                                                                                    description = Column(Text)
-                                                                                                                                                                                        category = Column(String(60))
-                                                                                                                                                                                            xp_reward = Column(Integer, default=10)
-                                                                                                                                                                                                starts_at = Column(DateTime(timezone=True))
-                                                                                                                                                                                                    ends_at = Column(DateTime(timezone=True))
+class Challenge(Base):
+    __tablename__ = "challenges"
+    id = Column(Integer, primary_key=True)
+    title = Column(String(160), nullable=False)
+    description = Column(Text)
+    category = Column(String(60))
+    xp_reward = Column(Integer, default=10)
+    starts_at = Column(DateTime(timezone=True))
+    ends_at = Column(DateTime(timezone=True))
 
 
-                                                                                                                                                                                                    class ChallengeParticipant(Base):
-                                                                                                                                                                                                        __tablename__ = "challenge_participants"
-                                                                                                                                                                                                            id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                challenge_id = Column(Integer, ForeignKey("challenges.id"), nullable=False)
-                                                                                                                                                                                                                    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                        progress = Column(Integer, default=0)
-                                                                                                                                                                                                                            completed = Column(Boolean, default=False)
-                                                                                                                                                                                                                                joined_at = Column(DateTime(timezone=True), server_default=func.now())
+class ChallengeParticipant(Base):
+    __tablename__ = "challenge_participants"
+    id = Column(Integer, primary_key=True)
+    challenge_id = Column(Integer, ForeignKey("challenges.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    progress = Column(Integer, default=0)
+    completed = Column(Boolean, default=False)
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                class ActionRequest(Base):
-                                                                                                                                                                                                                                    __tablename__ = "action_requests"
-                                                                                                                                                                                                                                        id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                            user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                title = Column(String(160), nullable=False)
-                                                                                                                                                                                                                                                    description = Column(Text)
-                                                                                                                                                                                                                                                        category = Column(String(60))
-                                                                                                                                                                                                                                                            status = Column(String(30), default="open")
-                                                                                                                                                                                                                                                                created_at = Column(DateTime(timezone=True), server_default=func.now())
+class ActionRequest(Base):
+    __tablename__ = "action_requests"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    title = Column(String(160), nullable=False)
+    description = Column(Text)
+    category = Column(String(60))
+    status = Column(String(30), default="open")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                class ActionOffer(Base):
-                                                                                                                                                                                                                                                                    __tablename__ = "action_offers"
-                                                                                                                                                                                                                                                                        id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                            request_id = Column(Integer, ForeignKey("action_requests.id"), nullable=False)
-                                                                                                                                                                                                                                                                                user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                    message = Column(Text)
-                                                                                                                                                                                                                                                                                        price = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                            status = Column(String(30), default="pending")
-                                                                                                                                                                                                                                                                                                rating = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                                    created_at = Column(DateTime(timezone=True), server_default=func.now())
+class ActionOffer(Base):
+    __tablename__ = "action_offers"
+    id = Column(Integer, primary_key=True)
+    request_id = Column(Integer, ForeignKey("action_requests.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    message = Column(Text)
+    price = Column(Integer, default=0)
+    status = Column(String(30), default="pending")
+    rating = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                    class Opportunity(Base):
-                                                                                                                                                                                                                                                                                                        __tablename__ = "opportunities"
-                                                                                                                                                                                                                                                                                                            id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                    title = Column(String(160), nullable=False)
-                                                                                                                                                                                                                                                                                                                        description = Column(Text)
-                                                                                                                                                                                                                                                                                                                            category = Column(String(60))
-                                                                                                                                                                                                                                                                                                                                location = Column(String(120))
-                                                                                                                                                                                                                                                                                                                                    budget = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                                                                        created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Opportunity(Base):
+    __tablename__ = "opportunities"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    title = Column(String(160), nullable=False)
+    description = Column(Text)
+    category = Column(String(60))
+    location = Column(String(120))
+    budget = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                                                        class Application(Base):
-                                                                                                                                                                                                                                                                                                                                            __tablename__ = "applications"
-                                                                                                                                                                                                                                                                                                                                                id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                                                    opportunity_id = Column(Integer, ForeignKey("opportunities.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                        user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                            message = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                status = Column(String(30), default="pending")
-                                                                                                                                                                                                                                                                                                                                                                    created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Application(Base):
+    __tablename__ = "applications"
+    id = Column(Integer, primary_key=True)
+    opportunity_id = Column(Integer, ForeignKey("opportunities.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    message = Column(Text)
+    status = Column(String(30), default="pending")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                                                                                    class Business(Base):
-                                                                                                                                                                                                                                                                                                                                                                        __tablename__ = "businesses"
-                                                                                                                                                                                                                                                                                                                                                                            id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                                                                                user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                    name = Column(String(160), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                        category = Column(String(60))
-                                                                                                                                                                                                                                                                                                                                                                                            description = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                address = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                    phone = Column(String(20))
-                                                                                                                                                                                                                                                                                                                                                                                                        created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Business(Base):
+    __tablename__ = "businesses"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    name = Column(String(160), nullable=False)
+    category = Column(String(60))
+    description = Column(Text)
+    address = Column(Text)
+    phone = Column(String(20))
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                        class Listing(Base):
-                                                                                                                                                                                                                                                                                                                                                                                                            __tablename__ = "listings"
-                                                                                                                                                                                                                                                                                                                                                                                                                id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                                                                                                                    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                                                        title = Column(String(160), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                                                            description = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                                                category = Column(String(60))
-                                                                                                                                                                                                                                                                                                                                                                                                                                    price = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                                                                                                                                                                        created_at = Column(DateTime(timezone=True), server_default=func.now())
+class Listing(Base):
+    __tablename__ = "listings"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    title = Column(String(160), nullable=False)
+    description = Column(Text)
+    category = Column(String(60))
+    price = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                        class CreatorContent(Base):
-                                                                                                                                                                                                                                                                                                                                                                                                                                            __tablename__ = "creator_content"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                        title = Column(String(160), nullable=False)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                            description = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                content_type = Column(String(30))
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                    media_url = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        views = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                            likes = Column(Integer, default=0)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                created_at = Column(DateTime(timezone=True), server_default=func.now())
+class CreatorContent(Base):
+    __tablename__ = "creator_content"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    title = Column(String(160), nullable=False)
+    description = Column(Text)
+    content_type = Column(String(30))
+    media_url = Column(Text)
+    views = Column(Integer, default=0)
+    likes = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                class AuditLog(Base):
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    __tablename__ = "audit_logs"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        id = Column(Integer, primary_key=True)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            actor_id = Column(Integer)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                action = Column(String(120))
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    target = Column(String(120))
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        detail = Column(Text)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            created_at = Column(DateTime(timezone=True), server_default=func.now())
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+    id = Column(Integer, primary_key=True)
+    actor_id = Column(Integer)
+    action = Column(String(120))
+    target = Column(String(120))
+    detail = Column(Text)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
