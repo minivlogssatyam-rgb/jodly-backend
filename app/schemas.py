@@ -106,4 +106,4 @@ class AIChatIn(BaseModel):
 
 
 class QRIn(BaseModel):
-    text: str                                                                                                                                                                                                                                                        model: str = ""
+    text: str
